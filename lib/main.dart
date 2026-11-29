@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:tugas8_firebase/fcm_token_card.dart';
 import 'package:tugas8_firebase/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:tugas8_firebase/notification_service.dart';
@@ -182,7 +183,7 @@ class UserInfoScreen extends StatelessWidget {
           )
         ],
       ),
-      body: Center(
+      body: SingleChildScrollView(    // <-- sebelumnya: Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
@@ -221,6 +222,8 @@ class UserInfoScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(height: 16),     // <-- BARU
+              const FcmTokenCard(),           // <-- BARU
             ],
           ),
         ),
