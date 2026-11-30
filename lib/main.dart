@@ -161,10 +161,17 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-class UserInfoScreen extends StatelessWidget {
+class UserInfoScreen extends StatefulWidget {
   final User user;
 
   const UserInfoScreen({Key? key, required this.user}) : super(key: key);
+
+  @override
+  State<UserInfoScreen> createState() => _UserInfoScreenState();
+}
+
+class _UserInfoScreenState extends State<UserInfoScreen> {
+  bool _isSubscribed = true;
 
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
@@ -183,11 +190,10 @@ class UserInfoScreen extends StatelessWidget {
           )
         ],
       ),
-      body: SingleChildScrollView(    // <-- sebelumnya: Center(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Icon(Icons.account_circle, size: 100, color: Colors.indigoAccent),
@@ -205,25 +211,73 @@ class UserInfoScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'UID: ${user.uid}',
+                        'UID: ${widget.user.uid}',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      Text('Email: ${user.email ?? "Tidak ada email"}'),
+                      Text('Email: ${widget.user.email ?? "Tidak ada email"}'),
                       const SizedBox(height: 8),
                       Text(
-                        'Email terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}',
+                        'Email terverifikasi: ${widget.user.emailVerified ? "Ya" : "Tidak"}',
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Terakhir login: ${user.metadata.lastSignInTime.toString()}',
+                        'Terakhir login: ${widget.user.metadata.lastSignInTime.toString()}',
                       ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 16),     // <-- BARU
-              const FcmTokenCard(),           // <-- BARU
+              const SizedBox(height: 16),
+              const FcmTokenCard(),
+              const SizedBox(height: 16),
+              Card(
+                elevation: 4,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Topic Notification (kelas):',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(_isSubscribed ? 'Status: Subscribed' : 'Status: Unsubscribed'),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: () async {
+                              await FirebaseMessaging.instance.subscribeToTopic('kelas');
+                              setState(() => _isSubscribed = true);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Berhasil subscribe topic kelas')),
+                                );
+                              }
+                            },
+                            child: const Text('Subscribe'),
+                          ),
+                          const SizedBox(width: 12),
+                          OutlinedButton(
+                            onPressed: () async {
+                              await FirebaseMessaging.instance.unsubscribeFromTopic('kelas');
+                              setState(() => _isSubscribed = false);
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Berhasil unsubscribe topic kelas')),
+                                );
+                              }
+                            },
+                            child: const Text('Unsubscribe'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
