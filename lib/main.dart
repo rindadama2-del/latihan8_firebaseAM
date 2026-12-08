@@ -56,9 +56,13 @@ class AuthWrapper extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        // Jika terdapat data user (sudah login), tampilkan halaman info
+          // Jika terdapat data user (sudah login), tampilkan halaman info
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
         // Jika tidak ada data user, tampilkan halaman login
         return const LoginScreen();
@@ -162,127 +166,3 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-class UserInfoScreen extends StatefulWidget {
-  final User user;
-
-  const UserInfoScreen({Key? key, required this.user}) : super(key: key);
-
-  @override
-  State<UserInfoScreen> createState() => _UserInfoScreenState();
-}
-
-class _UserInfoScreenState extends State<UserInfoScreen> {
-  bool _isSubscribed = true;
-
-  Future<void> _logout() async {
-    await FirebaseAuth.instance.signOut();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard User'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-            tooltip: 'Logout',
-          )
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Icon(Icons.account_circle, size: 100, color: Colors.indigoAccent),
-              const SizedBox(height: 24),
-              const Text(
-                'Login Berhasil!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'UID: ${widget.user.uid}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 8),
-                      Text('Email: ${widget.user.email ?? "Tidak ada email"}'),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Email terverifikasi: ${widget.user.emailVerified ? "Ya" : "Tidak"}',
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Terakhir login: ${widget.user.metadata.lastSignInTime.toString()}',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              const FcmTokenCard(),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Topic Notification (kelas):',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(_isSubscribed ? 'Status: Subscribed' : 'Status: Unsubscribed'),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          ElevatedButton(
-                            onPressed: () async {
-                              await FirebaseMessaging.instance.subscribeToTopic('kelas');
-                              setState(() => _isSubscribed = true);
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Berhasil subscribe topic kelas')),
-                                );
-                              }
-                            },
-                            child: const Text('Subscribe'),
-                          ),
-                          const SizedBox(width: 12),
-                          OutlinedButton(
-                            onPressed: () async {
-                              await FirebaseMessaging.instance.unsubscribeFromTopic('kelas');
-                              setState(() => _isSubscribed = false);
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Berhasil unsubscribe topic kelas')),
-                                );
-                              }
-                            },
-                            child: const Text('Unsubscribe'),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
