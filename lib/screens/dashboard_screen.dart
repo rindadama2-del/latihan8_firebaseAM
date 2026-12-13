@@ -2,12 +2,12 @@ import 'dart:async';
  
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:login_firebase/api/api_service.dart';
-import 'package:login_firebase/fcm_token_card.dart';
-import 'package:login_firebase/models/user_profile.dart';
-import 'package:login_firebase/notification_service.dart';
-import 'package:login_firebase/screens/inbox_screen.dart';
-import 'package:login_firebase/screens/profile_screen.dart';
+import 'package:tugas8_firebase/api/api_service.dart';
+import 'package:tugas8_firebase/fcm_token_card.dart';
+import 'package:tugas8_firebase/models/user_profile.dart';
+import 'package:tugas8_firebase/notification_service.dart';
+import 'package:tugas8_firebase/screens/inbox_screen.dart';
+import 'package:tugas8_firebase/screens/profile_screen.dart';
  
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///

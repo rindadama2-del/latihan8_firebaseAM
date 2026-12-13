@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:login_firebase/api/api_service.dart';
-import 'package:login_firebase/models/app_notification.dart';
-import 'package:login_firebase/notification_detail_screen.dart';
+import 'package:tugas8_firebase/api/api_service.dart';
+import 'package:tugas8_firebase/models/app_notification.dart';
+import 'package:tugas8_firebase/notification_detail_screen.dart';
  
 /// Kotak Masuk → GET /api/me/notifications
 class InboxScreen extends StatefulWidget {

@@ -5,7 +5,7 @@ import 'package:tugas8_firebase/fcm_token_card.dart';
 import 'package:tugas8_firebase/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:tugas8_firebase/notification_service.dart';
-import 'package:login_firebase/screens/dashboard_screen.dart';
+import 'package:tugas8_firebase/screens/dashboard_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

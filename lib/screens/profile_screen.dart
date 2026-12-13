@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:login_firebase/api/api_service.dart';
-import 'package:login_firebase/models/user_profile.dart';
+import 'package:tugas8_firebase/api/api_service.dart';
+import 'package:tugas8_firebase/models/user_profile.dart';
  
 /// Halaman ubah profil → PUT /api/me
 /// Mengembalikan UserProfile terbaru lewat Navigator.pop jika berhasil disimpan.
